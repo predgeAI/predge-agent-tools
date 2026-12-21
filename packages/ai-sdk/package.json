@@ -1,6 +1,6 @@
 {
   "name": "@predge/ai-sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Dispute and refund verdicts for AI-agent payments: Predge tools for the Vercel AI SDK, plus signed Polymarket settlement-risk checks",
   "license": "MIT",
   "author": "Predge <hello@predge.io>",
