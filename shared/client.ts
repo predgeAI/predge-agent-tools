@@ -1,4 +1,4 @@
-import { PREDGE_ATTESTATION_PUBLIC_KEY, verifyBodySignature, verifyPredgeRecord } from "./verify";
+import { PREDGE_TRUSTED_KEYS, verifyBodySignature, verifyPredgeRecord } from "./verify";
 import { type X402Signer, fetchWithX402 } from "./x402";
 
 export type PredgePluginOptions = {
@@ -6,7 +6,7 @@ export type PredgePluginOptions = {
     baseUrl?: string;
     /** Maximum USD a paid tool may pay per call. Defaults to 0.05; 0 disables paid tools. */
     maxPaymentUsd?: number;
-    /** Trusted ed25519 public keys (hex). Defaults to Predge's published attestation key. */
+    /** Trusted ed25519 public keys (hex). Defaults to Predge's published attestation keys (current and retired). */
     trustedKeys?: string[];
     /**
      * Predge API key, sent as the `x-predge-key` header on verdict requests. A free 30-day pilot key is at
@@ -118,7 +118,7 @@ export class PredgeAPI {
     constructor(options: PredgePluginOptions = {}) {
         this.baseUrl = (options.baseUrl ?? "https://api.predge.io").replace(/\/+$/, "");
         this.maxPaymentUsd = options.maxPaymentUsd ?? 0.05;
-        this.trustedKeys = options.trustedKeys ?? [PREDGE_ATTESTATION_PUBLIC_KEY];
+        this.trustedKeys = options.trustedKeys ?? [...PREDGE_TRUSTED_KEYS];
         const envKey = typeof process !== "undefined" ? process.env?.PREDGE_KEY : undefined;
         this.apiKey = (options.apiKey ?? envKey)?.trim() || undefined;
     }
