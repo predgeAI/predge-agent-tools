@@ -111,7 +111,7 @@ An error, or a record whose signature does not verify, is never a "no risk" answ
 import { verifyPredgeRecord } from "@predge/ai-sdk";
 
 const res = await fetch("https://api.predge.io/v1/settlement-risk/5608010");
-console.log(verifyPredgeRecord(await res.json())); // { valid: true, kid: "3b6551a6439b9bda", checks: {...} }
+console.log(verifyPredgeRecord(await res.json())); // { valid: true, kid: "998912866a4361a5", checks: {...} }
 ```
 
 ## Links

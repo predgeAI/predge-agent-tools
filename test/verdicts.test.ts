@@ -205,7 +205,7 @@ describe("getVerdict", () => {
 
 describe("signing keys", () => {
     it("pins the current published key and never trusts a revoked one", () => {
-        expect(PREDGE_ATTESTATION_PUBLIC_KEY.startsWith("3b6551a6439b9bda")).toBe(true);
+        expect(PREDGE_ATTESTATION_PUBLIC_KEY.startsWith("998912866a4361a5")).toBe(true);
         expect(PREDGE_REVOKED_KEYS).not.toContain(PREDGE_ATTESTATION_PUBLIC_KEY);
         const record = { attestation: envelope({ kind: "verdict" }) };
         // Pretend TEST_KEY were revoked by passing a record whose public_key is on the revoked list.
